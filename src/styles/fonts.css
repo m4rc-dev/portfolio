@@ -1,0 +1,33 @@
+@font-face {
+  font-family: "InterMetricFallback";
+  src: local("Arial");
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: italic;
+  size-adjust: 107.7766%;
+  ascent-override: 89.885%;
+  descent-override: 22.3806%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "InterMetricFallback";
+  src: local("Arial");
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: normal;
+  size-adjust: 107.7766%;
+  ascent-override: 89.885%;
+  descent-override: 22.3806%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DevanagariMetricFallback";
+  src: local("Arial");
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: normal;
+  size-adjust: 122.9249%;
+  ascent-override: 72.8901%;
+  descent-override: 33.191%;
+  line-gap-override: 0%;
+}

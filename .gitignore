@@ -1,0 +1,37 @@
+# build output
+dist/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+.audit-kit/
+# Next.js and generated resources
+.next/
+out/
+*.tsbuildinfo
+public/content-assets/
+public/og/
+public/share/
+public/og.png
+public/*.md
+public/blog/
+public/gist/
+public/project/
+public/uses/
+public/sitemap*.xml
+.generated/

@@ -1,0 +1,209 @@
+.about-heading {
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.morph-word {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.02em 0.38em 0.02em 1.32em;
+  line-height: 1.18;
+  white-space: nowrap;
+  border-radius: 999px;
+  corner-shape: round;
+  isolation: isolate;
+  vertical-align: baseline;
+  cursor:
+    url("/cursors/pointer.svg") 7 2,
+    pointer;
+  text-align: left;
+}
+
+.morph-icon-slot {
+  position: absolute;
+  left: 0.16em;
+  top: 50%;
+  width: 1em;
+  height: 1em;
+  transform: translateY(-50%);
+}
+
+.morph-icon {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  transform: rotate(-8deg);
+}
+
+.morph-icon img,
+.morph-icon svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-heading-flow {
+    transition: height 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .morph-icon:not([hidden]) {
+    animation: icon-in 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes icon-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px) rotate(-18deg) scale(0.85);
+  }
+}
+
+.morph-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: round;
+  transform-origin: left center;
+  background: var(--muted);
+  transition: background-color 150ms;
+}
+.morph-word:hover .morph-surface {
+  background: var(--accent);
+}
+
+.morph-word:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+@media (max-width: 639px) {
+  .about-heading {
+    font-size: clamp(1.5rem, 7.2vw, 1.875rem);
+  }
+}
+
+.gh-chart rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gh-chart rect.is-active {
+  scale: 1.35;
+  transition-duration: 80ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gh-chart.is-pending rect {
+    fill: color-mix(in oklab, var(--color-foreground) 6%, transparent);
+    scale: 0.3;
+  }
+  .gh-chart.is-in rect {
+    animation: gh-cell-in 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(200ms + var(--i) * 6ms);
+  }
+}
+@keyframes gh-cell-in {
+  from {
+    fill: color-mix(in oklab, var(--color-foreground) 6%, transparent);
+    scale: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-chart rect {
+    transition: none !important;
+  }
+}
+
+.tip {
+  translate: var(--tip-x, 0px) var(--tip-y, 0px);
+  scale: 0.96;
+  transform-origin: var(--tip-origin, 50%) var(--tip-anchor, 100%);
+  opacity: 0;
+  transition:
+    opacity 60ms ease-out,
+    scale 60ms ease-out,
+    translate 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tip[data-show="true"] {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 140ms ease-out,
+    scale 140ms cubic-bezier(0.34, 1.36, 0.64, 1),
+    translate 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tip-inner {
+  flex-wrap: wrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    transition: none !important;
+  }
+}
+
+@media (pointer: fine) {
+  html {
+    cursor:
+      url("/cursors/default.svg") 5 5,
+      default;
+  }
+
+  :where(
+    p,
+    li,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    blockquote,
+    pre,
+    td,
+    th,
+    dd,
+    dt,
+    figcaption
+  ),
+  :where(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    textarea,
+    [contenteditable]
+  ) {
+    cursor:
+      url("/cursors/text.svg") 10 10,
+      text;
+  }
+
+  :where(a, button, [role="button"], label, summary, select, .cursor-pointer),
+  :where(a, button, [role="button"], label, summary) * {
+    cursor:
+      url("/cursors/pointer.svg") 7 2,
+      pointer;
+  }
+
+  :where([data-email-copy], [data-code-block] > button),
+  :where([data-email-copy], [data-code-block] > button) * {
+    cursor:
+      url("/cursors/copy.svg") 5 5,
+      copy;
+  }
+
+  :where(:disabled, [aria-disabled="true"]),
+  :where(:disabled, [aria-disabled="true"]) * {
+    cursor:
+      url("/cursors/not-allowed.svg") 5 5,
+      not-allowed;
+  }
+}
+
+@media (max-width: 440px) {
+  .about-heading .morph-word.long-phrase {
+    font-size: min(1em, 6.15vw);
+  }
+}
